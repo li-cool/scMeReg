@@ -5,13 +5,14 @@ import json
 from pathlib import Path
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "code/scmereg/src"))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
 from scmereg_full.config import validate_config
 
 
 def package_path(value):
-    path = Path(value)
+    text = str(value).replace("<PROJECT_ROOT>", str(ROOT))
+    path = Path(text)
     return path if path.is_absolute() else ROOT / path
 
 
@@ -44,7 +45,7 @@ def main():
     if destination == ROOT or ROOT not in destination.parents:
         parser.error("Choose a new output path inside the publication checkout.")
     if not source.exists():
-        parser.error(f"Missing input: {source}. See data/DOWNLOADS.tsv.")
+        parser.error(f"Missing input: {source}. See docs/DATA_AVAILABILITY.md.")
     destination.mkdir(parents=True, exist_ok=False)
     if args.action == "prepare":
         from scmereg_full.preprocessing import prepare_dataset

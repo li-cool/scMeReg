@@ -8,6 +8,7 @@ replacing table-like DMR heatmaps in:
 from __future__ import annotations
 
 import sys
+import os
 from pathlib import Path
 
 import matplotlib
@@ -19,7 +20,7 @@ from matplotlib.ticker import MaxNLocator
 import numpy as np
 import pandas as pd
 
-ROOT = Path("/data2/lqh/ScMeReg1")
+ROOT = Path(os.environ.get("SCMEREG_ROOT", str(Path(__file__).resolve().parents[3])))
 PUB_DIR = ROOT / "figures_publication_v20261214"
 OUT_SUITE = PUB_DIR / "suite_7figs_v20261214"
 sys.path.insert(0, str(PUB_DIR / "code"))
@@ -202,8 +203,8 @@ def render_fig3d_pr_quadrant():
 # 2. FigS5a: MouseEmbryo Unseen-Cell Prediction (3-Region MAE Point-Range + 3 PR Quadrants)
 # ═══════════════════════════════════════════════════════════════════════════
 def render_figS5a_mouse_embryo_pr():
-    df_p = pd.read_csv(ROOT / "paper_package_v20261214/03_Fig4_cross_cohort_and_imputation/tables/UNIFIED_UNSEEN_MOUSE_EMBRYO_7METHODS.csv")
-    df_d = pd.read_csv(ROOT / "paper_package_v20261214/03_Fig4_cross_cohort_and_imputation/tables/UNIFIED_UNSEEN_MOUSE_EMBRYO_DMR_7METHODS.csv")
+    df_p = pd.read_csv(ROOT / "paper_package/03_Fig4_cross_cohort_and_imputation/tables/UNIFIED_UNSEEN_MOUSE_EMBRYO_7METHODS.csv")
+    df_d = pd.read_csv(ROOT / "paper_package/03_Fig4_cross_cohort_and_imputation/tables/UNIFIED_UNSEEN_MOUSE_EMBRYO_DMR_7METHODS.csv")
     df_p["method"] = df_p["method"].replace({"Region-mean": "Region mean"})
 
     methods_7 = ["scMeReg-Full", "scVAEIT", "scBOND", "MLP", "Ridge", "RNA-kNN", "Region mean"]

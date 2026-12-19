@@ -1,5 +1,5 @@
 """Unified editorial figure styling directly inherited from the user's original
-ScMeReg1 figure suite (integration/code/figure_palettes.py,
+scMeReg figure suite (integration/code/figure_palettes.py,
 mask_cellRegion_predict/code/build_manuscript_assets.py, and
 unseeded_cell_predict/code/draw_regional_dmr_results.py).
 """

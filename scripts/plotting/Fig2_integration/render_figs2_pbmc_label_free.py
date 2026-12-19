@@ -7,6 +7,7 @@
 Strictly inherits the user's editorial visual system (pub_style.py).
 """
 
+import os
 from pathlib import Path
 import sys
 import numpy as np
@@ -26,9 +27,9 @@ from pub_style import (
 
 apply_pub_rcparams()
 
-ROOT = Path("/data2/lqh/ScMeReg1")
+ROOT = Path(os.environ.get("SCMEREG_ROOT", str(Path(__file__).resolve().parents[3])))
 PUBFIG = ROOT / "figures_publication_v20261214"
-PKG_M1 = ROOT / "paper_package_v20261214/01_Fig2_integration"
+PKG_M1 = ROOT / "paper_package/01_Fig2_integration"
 
 
 def render_figure(geom_df, cluster_df, dot_df):

@@ -17,6 +17,7 @@
 from __future__ import annotations
 
 import sys
+import os
 from pathlib import Path
 
 import matplotlib
@@ -29,7 +30,7 @@ from matplotlib.ticker import MaxNLocator
 import numpy as np
 import pandas as pd
 
-ROOT = Path("/data2/lqh/ScMeReg1")
+ROOT = Path(os.environ.get("SCMEREG_ROOT", str(Path(__file__).resolve().parents[3])))
 PUB_DIR = ROOT / "figures_publication_v20261214"
 sys.path.insert(0, str(PUB_DIR / "code"))
 
@@ -122,7 +123,7 @@ def draw_fig2a_boxplots(ax, df_fold: pd.DataFrame, methods: list[str],
 # 1. Fig3c: FIXED |Delta-mCG| < 0.25 Enhancer Collapse Scatter
 # ═══════════════════════════════════════════════════════════════════════════
 def render_fig3c_delta_scatter():
-    cache_path = ROOT / "paper_package_v20261214/02_Fig3_unseen_cell_prediction/tables/GSE140493_ENHANCER_DMR_DELTA_SCATTER.csv.gz"
+    cache_path = ROOT / "paper_package/02_Fig3_unseen_cell_prediction/tables/GSE140493_ENHANCER_DMR_DELTA_SCATTER.csv.gz"
     df = pd.read_csv(cache_path)
 
     methods = [
@@ -467,8 +468,8 @@ def render_fig3d_dmr_heatmap():
 # 4. Fig4a: MouseEmbryo Minimalist Point-Range + Colorbar 7-Lineage DMR Heatmap
 # ═══════════════════════════════════════════════════════════════════════════
 def render_fig4a_mouse_embryo():
-    df_p = pd.read_csv(ROOT / "paper_package_v20261214/02_Fig3_unseen_cell_prediction/tables/UNIFIED_UNSEEN_MOUSE_EMBRYO_7METHODS.csv")
-    df_d = pd.read_csv(ROOT / "paper_package_v20261214/02_Fig3_unseen_cell_prediction/tables/UNIFIED_UNSEEN_MOUSE_EMBRYO_DMR_7METHODS.csv")
+    df_p = pd.read_csv(ROOT / "paper_package/02_Fig3_unseen_cell_prediction/tables/UNIFIED_UNSEEN_MOUSE_EMBRYO_7METHODS.csv")
+    df_d = pd.read_csv(ROOT / "paper_package/02_Fig3_unseen_cell_prediction/tables/UNIFIED_UNSEEN_MOUSE_EMBRYO_DMR_7METHODS.csv")
     df_p["method"] = df_p["method"].replace({"Region-mean": "Region mean"})
 
     methods_7 = ["scMeReg-Full", "scVAEIT", "scBOND", "MLP", "Ridge", "RNA-kNN", "Region mean"]
@@ -602,9 +603,9 @@ def render_fig4a_mouse_embryo():
 # 5. Fig4b: Streamlined 2-Metric (MAE + Pearson r) Same-Cell Masking Imputation
 # ═══════════════════════════════════════════════════════════════════════════
 def render_fig4b_masking_2metrics():
-    orig = pd.read_csv(ROOT / "paper_package_v20261214/03_Fig3_same_cell_imputation/tables/Fig5abc_GSE_mCG_overall.csv")
-    mmlp = pd.read_csv(ROOT / "paper_package_v20261214/03_Fig3_same_cell_imputation/tables/FIG5_MASKED_MLP_SUMMARY.csv")
-    sv = pd.read_csv(ROOT / "paper_package_v20261214/03_Fig3_same_cell_imputation/tables/FIG5_SCVAEIT_SUMMARY.csv")
+    orig = pd.read_csv(ROOT / "paper_package/03_Fig3_same_cell_imputation/tables/Fig5abc_GSE_mCG_overall.csv")
+    mmlp = pd.read_csv(ROOT / "paper_package/03_Fig3_same_cell_imputation/tables/FIG5_MASKED_MLP_SUMMARY.csv")
+    sv = pd.read_csv(ROOT / "paper_package/03_Fig3_same_cell_imputation/tables/FIG5_SCVAEIT_SUMMARY.csv")
 
     mmlp = mmlp[(mmlp["dataset"] == "GSE140493") & (mmlp["scope"] == "mCG")].copy()
     sv = sv[(sv["dataset"] == "GSE140493") & (sv["scope"] == "mCG")].copy()
@@ -1036,7 +1037,7 @@ def render_figS4c_rawmc_audit():
 # 10. FigS5a: PBMC Minimalist Point-Range (3 Regions × MAE & Pearson r)
 # ═══════════════════════════════════════════════════════════════════════════
 def render_figS5a_pbmc_point_range():
-    df = pd.read_csv(ROOT / "paper_package_v20261214/02_Fig3_unseen_cell_prediction/tables/UNIFIED_UNSEEN_PBMC_7METHODS.csv")
+    df = pd.read_csv(ROOT / "paper_package/02_Fig3_unseen_cell_prediction/tables/UNIFIED_UNSEEN_PBMC_7METHODS.csv")
     df["method"] = df["method"].replace({"Region-mean": "Region mean"})
     # Merge RNA-kNN and Region mean from COMPARISON_BY_CONDITION.csv (PBMC coverage_ge5)
     orig = pd.read_csv(ROOT / "unseeded_cell_predict/data/formal/COMPARISON_BY_CONDITION.csv")

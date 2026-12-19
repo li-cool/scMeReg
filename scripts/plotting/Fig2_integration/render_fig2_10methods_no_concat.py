@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Re-render ALL 7 integration figures (Fig2a, Fig2b, Fig2c, Fig2d, FigS1a, FigS_MouseEmbryo_a, FigS2)
 removing Concat PCA -> clean 10 unified methods (8 multimodal models + RNA-only PCA + DNAm-only PCA).
-Syncs directly into paper_package_v20261214/01_Fig2_integration/.
+Syncs directly into paper_package/01_Fig2_integration/.
 """
 
 from __future__ import annotations
 
 import shutil
 import sys
+import os
 from pathlib import Path
 
 import matplotlib
@@ -20,9 +21,9 @@ from matplotlib.ticker import MaxNLocator
 import numpy as np
 import pandas as pd
 
-ROOT = Path("/data2/lqh/ScMeReg1")
+ROOT = Path(os.environ.get("SCMEREG_ROOT", str(Path(__file__).resolve().parents[3])))
 PUB_DIR = ROOT / "figures_publication_v20261214"
-PKG_M1 = ROOT / "paper_package_v20261214/01_Fig2_integration"
+PKG_M1 = ROOT / "paper_package/01_Fig2_integration"
 OUT10 = PUB_DIR / "fig2_10methods_no_concat"
 OUT10.mkdir(parents=True, exist_ok=True)
 

@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import sys
+import os
 from pathlib import Path
 
 import matplotlib
@@ -25,9 +26,9 @@ import numpy as np
 import pandas as pd
 from scipy.stats import wilcoxon
 
-ROOT = Path("/data2/lqh/ScMeReg1")
+ROOT = Path(os.environ.get("SCMEREG_ROOT", str(Path(__file__).resolve().parents[3])))
 PUB_DIR = ROOT / "figures_publication_v20261214"
-PKG_FIG3 = ROOT / "paper_package_v20261214/02_Fig3_unseen_cell_prediction"
+PKG_FIG3 = ROOT / "paper_package/02_Fig3_unseen_cell_prediction"
 
 sys.path.insert(0, str(PUB_DIR / "code"))
 sys.path.insert(0, str(ROOT / "prediction_baselines"))
@@ -238,12 +239,12 @@ def render_fig3a_point_range(df_folds: pd.DataFrame):
     )
 
     save_pub_fig(fig, PUB_DIR / "Fig3_Prediction_and_Imputation/Fig3_a_GSE140493_7methods_all_regions")
-    # Also save directly into paper_package_v20261214
+    # Also save directly into paper_package
     for ext in (".pdf", ".svg", ".png"):
         src = (PUB_DIR / f"Fig3_Prediction_and_Imputation/Fig3_a_GSE140493_7methods_all_regions{ext}")
         dst = (PKG_FIG3 / f"figures/main/Fig3a_GSE140493_7methods_all_regions{ext}")
         dst.write_bytes(src.read_bytes())
-    print("[synced] Fig3a -> paper_package_v20261214/02_Fig3_unseen_cell_prediction/figures/main/")
+    print("[synced] Fig3a -> paper_package/02_Fig3_unseen_cell_prediction/figures/main/")
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -432,7 +433,7 @@ def render_delta_mcg_scatter(df: pd.DataFrame):
         src = (PUB_DIR / f"Fig3_Prediction_and_Imputation/Fig3_Delta_mCG_collapse_scatter{ext}")
         dst = (PKG_FIG3 / f"figures/main/Fig3_Delta_mCG_collapse_scatter{ext}")
         dst.write_bytes(src.read_bytes())
-    print("[synced] Fig3_Delta_mCG_collapse_scatter -> paper_package_v20261214/02_Fig3_unseen_cell_prediction/figures/main/")
+    print("[synced] Fig3_Delta_mCG_collapse_scatter -> paper_package/02_Fig3_unseen_cell_prediction/figures/main/")
 
 
 def main():

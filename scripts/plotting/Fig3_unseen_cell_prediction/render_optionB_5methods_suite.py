@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import shutil
 import sys
+import os
 from pathlib import Path
 
 import matplotlib
@@ -33,11 +34,11 @@ from matplotlib.ticker import MaxNLocator
 import numpy as np
 import pandas as pd
 
-ROOT = Path("/data2/lqh/ScMeReg1")
+ROOT = Path(os.environ.get("SCMEREG_ROOT", str(Path(__file__).resolve().parents[3])))
 PUB_DIR = ROOT / "figures_publication_v20261214"
 OUT_B = PUB_DIR / "suite_optionB_5methods_v20261214"
 OUT_B.mkdir(parents=True, exist_ok=True)
-PKG = ROOT / "paper_package_v20261214"
+PKG = ROOT / "paper_package"
 
 sys.path.insert(0, str(PUB_DIR / "code"))
 from pub_style import (
@@ -917,7 +918,7 @@ def sync_all_optionB_into_package():
 
     shutil.copy2(Path(__file__), PKG / "02_Fig3_unseen_cell_prediction/code/plotting/render_optionB_5methods_suite.py")
     shutil.copy2(Path(__file__), PKG / "03_Fig4_same_cell_imputation/code/plotting/render_optionB_5methods_suite.py")
-    print("[synced] All 12 Option-B 5-core-method figures synced into paper_package_v20261214/.")
+    print("[synced] All 12 Option-B 5-core-method figures synced into paper_package/.")
 
 
 def main():

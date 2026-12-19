@@ -9,14 +9,16 @@ from typing import Any, Mapping
 def resolve_artifact_path(value, *, base=None, project=None):
     """Resolve retained references at read time, without rewriting provenance."""
     project = Path(project) if project is not None else Path(__file__).resolve().parents[2]
-    path = Path(value)
+    text = str(value).replace("<PROJECT_ROOT>", str(project))
+    path = Path(text)
     if not path.is_absolute():
         path = (Path(base) if base is not None else project) / path
     marker = project / 'WORKSPACE_PROVENANCE.json'
     record = json.loads(marker.read_text()) if marker.is_file() else {}
     if record.get('self_contained'):
         prefixes = [(old, project) for old in sorted(record.get('legacy_roots', []), key=len, reverse=True)]
-        prefixes.append(('/data2/lqh/data', project / 'data'))
+        if record.get('legacy_data_root'):
+            prefixes.append((record['legacy_data_root'], project / 'data'))
         for old, new in prefixes:
             try:
                 path = new / path.relative_to(old)
@@ -42,8 +44,11 @@ def resolve_artifact_path(value, *, base=None, project=None):
                 pass
         return path
     source = Path(record['source_workspace']) if marker.is_file() else project
-    prefixes = (('/data2/lqh/paired_rna_methylation_model', source),
-                ('/data2/lqh/data', source / 'data'))
+    prefixes = []
+    if record.get('legacy_workspace_root'):
+        prefixes.append((record['legacy_workspace_root'], source))
+    if record.get('legacy_data_root'):
+        prefixes.append((record['legacy_data_root'], source / 'data'))
     for old, new in prefixes:
         try:
             return new / path.relative_to(old)
@@ -74,8 +79,9 @@ def relocate_workspace_paths(config: dict[str, Any], project: Path | None = None
     mapping = json.loads(manifest.read_text())
     if Path(mapping['target']).resolve() != project.resolve():
         raise ValueError('workspace migration manifest does not match project root')
-    legacy_data_root = str(Path('/data2/lqh') / 'data')
-    prefixes = ((mapping['source'], str(project)), (legacy_data_root, str(project / 'data')))
+    prefixes = [(mapping['source'], str(project))]
+    if mapping.get('legacy_data_root'):
+        prefixes.append((mapping['legacy_data_root'], str(project / 'data')))
     def remap(value):
         if isinstance(value, dict):
             return {key: remap(item) for key, item in value.items()}
@@ -96,16 +102,16 @@ def load_config(path: str | Path) -> dict[str, Any]:
     with path.open("r", encoding="utf-8") as handle:
         config = json.load(handle)
     config = relocate_workspace_paths(config)
-    if (Path(__file__).resolve().parents[2] / 'WORKSPACE_PROVENANCE.json').is_file():
-        def resolve_references(value):
-            if isinstance(value, dict):
-                return {key: resolve_references(item) for key, item in value.items()}
-            if isinstance(value, list):
-                return [resolve_references(item) for item in value]
-            if isinstance(value, str) and value.startswith('/data2/lqh/'):
-                return str(resolve_artifact_path(value))
-            return value
-        config = resolve_references(config)
+    project_root = Path(__file__).resolve().parents[2]
+    def resolve_references(value):
+        if isinstance(value, dict):
+            return {key: resolve_references(item) for key, item in value.items()}
+        if isinstance(value, list):
+            return [resolve_references(item) for item in value]
+        if isinstance(value, str) and "<PROJECT_ROOT>" in value:
+            return value.replace("<PROJECT_ROOT>", str(project_root))
+        return value
+    config = resolve_references(config)
     validate_config(config)
     return config
 

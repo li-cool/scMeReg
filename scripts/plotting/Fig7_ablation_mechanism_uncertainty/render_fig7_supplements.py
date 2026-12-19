@@ -1,4 +1,5 @@
 """Render consolidated Nature Methods Fig. 7 Supplementary Figures (2 pages: FigS9 & FigS10)."""
+import os
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -10,8 +11,8 @@ from matplotlib.patches import Patch
 from matplotlib.ticker import MaxNLocator
 import matplotlib.gridspec as gridspec
 
-ROOT = Path("/data2/lqh/ScMeReg1")
-PKG = ROOT / "paper_package_v20261214/06_Fig7_ablation_mechanism_uncertainty"
+ROOT = Path(os.environ.get("SCMEREG_ROOT", str(Path(__file__).resolve().parents[3])))
+PKG = ROOT / "paper_package/06_Fig7_ablation_mechanism_uncertainty"
 TABLES = PKG / "tables"
 OUT_SUP = PKG / "figures/supplement"
 OUT_SUP.mkdir(parents=True, exist_ok=True)

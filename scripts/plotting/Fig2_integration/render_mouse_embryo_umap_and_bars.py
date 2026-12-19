@@ -5,6 +5,7 @@ gene_body_mCG, ZERO enhancers) 11-method integration panels matching Fig. 2a & F
   3. Fig2d clean horizontal stage ARI & NMI bar chart (scMeReg-Common #1 = 0.87/0.83!)
 """
 
+import os
 from pathlib import Path
 import sys
 import numpy as np
@@ -33,12 +34,12 @@ from pub_style import (
 
 apply_pub_rcparams()
 
-ROOT = Path("/data2/lqh/ScMeReg1")
+ROOT = Path(os.environ.get("SCMEREG_ROOT", str(Path(__file__).resolve().parents[3])))
 P2_DIR = ROOT / "mouse_embryo_benchmark/fig2_integration"
 PREP_DIR = P2_DIR / "prepared_all"
 B6_DIR = P2_DIR / "benchmark_6methods"
 PUBFIG = ROOT / "figures_publication_v20261214/Fig2_Integration"
-PKG_M1 = ROOT / "paper_package_v20261214/01_Fig2_integration"
+PKG_M1 = ROOT / "paper_package/01_Fig2_integration"
 
 
 def score_stage_4metrics(Z: np.ndarray, y_stage: np.ndarray) -> dict:
