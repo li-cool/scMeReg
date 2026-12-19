@@ -6,7 +6,7 @@ import pandas as pd
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))
 
 from scmereg_full.model import ScMeRegFull
 
@@ -83,22 +83,23 @@ def run_model_smoke() -> None:
 
 
 def run_source_data_audit() -> None:
-    sd = ROOT / "source_data"
+    ev = ROOT / "evaluation"
+    ex = ROOT / "experiments"
     checks = [
-        ("Fig2 GSE140493 integration", sd / "Fig2_integration/UNIFIED_INTEGRATION_GSE140493_11METHODS.csv"),
-        ("Fig2 MouseEmbryo stage",     sd / "Fig2_integration/MOUSE_EMBRYO_11METHODS_STAGE_4METRICS.csv"),
-        ("Fig3 GSE140493 DMRs",        sd / "Fig3_unseen_cell_prediction/GSE140493_20type_DMR_baseline_comparison.csv"),
-        ("Fig5 OF1A zero-shot",        sd / "Fig5_cross_donor_and_OF1A_transfer/OF1A_MATCHED_PANEL_ZEROSHOT_VS_INDOMAIN.csv"),
-        ("Fig6 GSE213950 ROC",         sd / "Fig6_postnatal_development/Fig6c_GSE213950_ROC_summary.csv"),
-        ("Fig7 Mouse gating",          sd / "Fig7_ablation_mechanism_uncertainty/gating_mouse_embryo_seed42.csv"),
-        ("Fig7 Mouse kappa_r",         sd / "Fig7_ablation_mechanism_uncertainty/concentration_kappa_mouse_embryo.csv"),
-        ("FigS10 Runtime benchmark",   sd / "Fig7_ablation_mechanism_uncertainty/RUNTIME_AND_MEMORY_BENCHMARK_FINAL.csv"),
+        ("Integration GSE140493",      ev / "integration/tables/UNIFIED_INTEGRATION_GSE140493_11METHODS.csv"),
+        ("Integration MouseEmbryo",    ev / "integration/tables/MOUSE_EMBRYO_11METHODS_STAGE_4METRICS.csv"),
+        ("Unseen-cell GSE140493 DMRs", ev / "unseen_cell_prediction/tables/GSE140493_20type_DMR_baseline_comparison.csv"),
+        ("Transfer OF1A zero-shot",    ev / "cross_platform_transfer/tables/OF1A_MATCHED_PANEL_ZEROSHOT_VS_INDOMAIN.csv"),
+        ("Postnatal GSE213950 ROC",    ex / "postnatal_development/tables/Fig6c_GSE213950_ROC_summary.csv"),
+        ("Audit Mouse gating",         ev / "ablation_and_uncertainty/tables/gating_mouse_embryo_seed42.csv"),
+        ("Audit Mouse kappa_r",        ev / "ablation_and_uncertainty/tables/concentration_kappa_mouse_embryo.csv"),
+        ("Runtime benchmark",          ev / "ablation_and_uncertainty/tables/RUNTIME_AND_MEMORY_BENCHMARK_FINAL.csv"),
     ]
     for label, path in checks:
-        assert path.exists(), f"Missing source data table: {path}"
+        assert path.exists(), f"Missing benchmark table: {path}"
         df = pd.read_csv(path)
-        assert len(df) > 0, f"Empty source data table: {path}"
-    print(f"[PASS] Verified {len(checks)}/{len(checks)} key manuscript source_data tables.")
+        assert len(df) > 0, f"Empty benchmark table: {path}"
+    print(f"[PASS] Verified {len(checks)}/{len(checks)} key evaluation & experiment tables.")
 
 
 if __name__ == "__main__":

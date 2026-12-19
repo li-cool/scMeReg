@@ -8,7 +8,7 @@ from typing import Any, Mapping
 
 def resolve_artifact_path(value, *, base=None, project=None):
     """Resolve retained references at read time, without rewriting provenance."""
-    project = Path(project) if project is not None else Path(__file__).resolve().parents[2]
+    project = Path(project) if project is not None else Path(__file__).resolve().parents[1]
     text = str(value).replace("<PROJECT_ROOT>", str(project))
     path = Path(text)
     if not path.is_absolute():
@@ -72,7 +72,7 @@ def relocate_workspace_paths(config: dict[str, Any], project: Path | None = None
     No model settings are altered and the on-disk provenance file is untouched.
     Workspaces without an explicit migration manifest retain original behavior.
     """
-    project = Path(project) if project is not None else Path(__file__).resolve().parents[2]
+    project = Path(project) if project is not None else Path(__file__).resolve().parents[1]
     manifest = project / 'reports/MIGRATION_20261025/PLAN.json'
     if not manifest.is_file():
         return config
@@ -102,7 +102,7 @@ def load_config(path: str | Path) -> dict[str, Any]:
     with path.open("r", encoding="utf-8") as handle:
         config = json.load(handle)
     config = relocate_workspace_paths(config)
-    project_root = Path(__file__).resolve().parents[2]
+    project_root = Path(__file__).resolve().parents[1]
     def resolve_references(value):
         if isinstance(value, dict):
             return {key: resolve_references(item) for key, item in value.items()}

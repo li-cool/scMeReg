@@ -142,7 +142,7 @@ def test_rna_hvg_selection_filters_before_ranking() -> None:
 
 
 def test_gse_config_declares_all_six_views() -> None:
-    cfg = load_config("configs/GSE140493/integration_full_seed42.json")
+    cfg = load_config("data/configs/GSE140493/integration_full_seed42.json")
     validate_config(cfg)
     views = cfg["preprocessing"]["methylation"]["selected_features"]
     assert set(views) == {
@@ -160,7 +160,7 @@ def test_gse_config_declares_all_six_views() -> None:
 
 
 def test_pbmc_config_does_not_invent_mch() -> None:
-    cfg = load_config("configs/PBMC/integration_common_seed42.json")
+    cfg = load_config("data/configs/PBMC/integration_common_seed42.json")
     validate_config(cfg)
     views = cfg["preprocessing"]["methylation"]["selected_features"]
     assert views
@@ -168,7 +168,7 @@ def test_pbmc_config_does_not_invent_mch() -> None:
 
 
 def test_rna_only_control_contract_excludes_all_methylation_paths() -> None:
-    cfg = load_config("configs/GSE140493/integration_full_seed42.json")
+    cfg = load_config("data/configs/GSE140493/integration_full_seed42.json")
     cfg = copy.deepcopy(cfg)
     views = list(cfg["preprocessing"]["methylation"]["selected_features"])
     cfg["model"]["rna_only_control"] = True

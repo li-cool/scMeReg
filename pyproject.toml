@@ -21,12 +21,10 @@ dependencies = [
 plot = ["matplotlib", "seaborn", "umap-learn"]
 test = ["pytest"]
 
-[tool.setuptools]
-package-dir = {"" = "src"}
-
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["."]
+include = ["scmereg_full*"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["."]
 testpaths = ["tests"]

@@ -30,4 +30,4 @@ Locked JSON configuration snapshots for all cohorts, tasks, and causal ablations
 | **`w/o GCCA + graph`** | [`Ablations/integration_no_cell_structure_seed24.json`](Ablations/integration_no_cell_structure_seed24.json) | `loss_weights.cca_anchor = 0.0`, `loss_weights.cell_graph = 0.0` |
 | **`w/o InfoNCE`** | [`Ablations/integration_no_contrastive_seed24.json`](Ablations/integration_no_contrastive_seed24.json) | `loss_weights.paired_contrastive = 0.0` |
 
-See [../docs/EXPERIMENTS_AND_HYPERPARAMETERS.md](../docs/EXPERIMENTS_AND_HYPERPARAMETERS.md) for full training schedules, preprocessing thresholds, and downstream statistical criteria.
+See [../../docs/EXPERIMENTS_AND_HYPERPARAMETERS.md](../../docs/EXPERIMENTS_AND_HYPERPARAMETERS.md) for full training schedules, preprocessing thresholds, and downstream statistical criteria.

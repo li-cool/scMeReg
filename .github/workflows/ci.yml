@@ -29,9 +29,9 @@ jobs:
         run: pytest -q
 
       - name: Run end-to-end CPU smoke test
-        run: python examples/run_smoke_test.py
+        run: python experiments/run_smoke_test.py
 
       - name: Verify CLI dry-run and all locked configs
         run: |
-          python scripts/core/run_integration.py prepare --config configs/GSE140493/integration_common_seed42.json
-          python -c "from pathlib import Path; from scmereg_full.config import load_config; cfgs = sorted(Path('configs').rglob('*.json')); [load_config(p) for p in cfgs]; print(f'Validated {len(cfgs)} configs')"
+          python evaluation/run_integration.py prepare --config data/configs/GSE140493/integration_common_seed42.json
+          python -c "from pathlib import Path; from scmereg_full.config import load_config; cfgs = sorted(Path('data/configs').rglob('*.json')); [load_config(p) for p in cfgs]; print(f'Validated {len(cfgs)} configs')"

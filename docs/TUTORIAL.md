@@ -13,28 +13,28 @@ This guide walks through the five standard workflows of `scMeReg`: input data st
   - $C_{ir} > 0, M_{ir} = 0$ is preserved strictly as an observed unmethylated zero.
   - $C_{ir} = 0$ is treated strictly as structural missingness (`NA`) and omitted from the conditional Beta–Binomial likelihood.
 
-See [`DATA_AVAILABILITY.md`](DATA_AVAILABILITY.md) for raw GEO downloads and regional aggregation rules.
+See [`../data/DATA_AVAILABILITY.md`](../data/DATA_AVAILABILITY.md) for raw GEO downloads and regional aggregation rules.
 
 ---
 
 ## 2. Paired Multimodal Integration
 
-Prepare fold/view features and train a joint representation using any locked configuration under `configs/`:
+Prepare fold/view features and train a joint representation using any locked configuration under `data/configs/`:
 
 ```bash
 # Dry-run inspection of planned inputs and outputs
-python scripts/core/run_integration.py prepare --config configs/GSE140493/integration_common_seed42.json
-python scripts/core/run_integration.py train   --config configs/GSE140493/integration_common_seed42.json
+python evaluation/run_integration.py prepare --config data/configs/GSE140493/integration_common_seed42.json
+python evaluation/run_integration.py train   --config data/configs/GSE140493/integration_common_seed42.json
 
 # Execute once local input H5AD paths are populated in the config
-python scripts/core/run_integration.py train   --config configs/GSE140493/integration_common_seed42.json --execute
+python evaluation/run_integration.py train   --config data/configs/GSE140493/integration_common_seed42.json --execute
 ```
 
 To recompute raw-embedding clustering metrics (`ARI`, `NMI`, `AMI`, `FMI`) and optional `scIB` biological conservation / batch mixing scores:
 
 ```bash
-python scripts/core/recompute_metrics.py --level major
-python scripts/core/recompute_metrics.py --level major --with-scib
+python evaluation/recompute_metrics.py --level major
+python evaluation/recompute_metrics.py --level major --with-scib
 ```
 
 ---
@@ -98,6 +98,6 @@ In five-fold out-of-fold benchmarks, filtering by the lowest-20% vs. highest-20%
 
 ## 5. Practical Recommendations
 
-- **Small paired cohorts (< 500 training cells/fold, e.g., `MouseEmbryo`)**: Match per-epoch gradient steps by lowering `batch_size` from `64` to `16` (see [`../configs/MouseEmbryo/unseen_cell_bs16_fold0.json`](../configs/MouseEmbryo/unseen_cell_bs16_fold0.json)).
+- **Small paired cohorts (< 500 training cells/fold, e.g., `MouseEmbryo`)**: Match per-epoch gradient steps by lowering `batch_size` from `64` to `16` (see [`../data/configs/MouseEmbryo/unseen_cell_bs16_fold0.json`](../data/configs/MouseEmbryo/unseen_cell_bs16_fold0.json)).
 - **Ultra-shallow cohorts (e.g., SeekGene PBMC)**: Prioritize variable distal enhancers and cell-cluster-level DMR analyses.
 - **Extreme masking ($\ge 70\%$–$90\%$ dropout)**: Switch to RNA-only inference and apply $\mathrm{SD}_{\mathrm{total}}$ confidence filtering for downstream candidate prioritization.

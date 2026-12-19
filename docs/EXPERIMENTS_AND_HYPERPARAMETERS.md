@@ -1,6 +1,6 @@
 # Experiments and Hyperparameters
 
-This document records the exact architecture, loss weights, training schedules, preprocessing thresholds, and evaluation protocols underlying all experiments in the `scMeReg` manuscript. Locked JSON configuration snapshots are provided in [`../configs/`](../configs/).
+This document records the exact architecture, loss weights, training schedules, preprocessing thresholds, and evaluation protocols underlying all experiments in the `scMeReg` manuscript. Locked JSON configuration snapshots are provided in [`../data/configs/`](../data/configs/).
 
 ---
 
@@ -32,7 +32,7 @@ All raw RNA inputs were verified as non-negative integer counts (`non_int = 0`, 
 
 ## 3. Model Architecture and Loss Hyperparameters (`ScMeRegFull`)
 
-Core implementation: [`../src/scmereg_full/model.py`](../src/scmereg_full/model.py) (SHA-256: `c195b6e2d90a`).
+Core implementation: [`../scmereg_full/model.py`](../scmereg_full/model.py) (SHA-256: `c195b6e2d90a`).
 
 | Component | Parameter | Value |
 | :--- | :--- | :--- |
@@ -51,20 +51,20 @@ Core implementation: [`../src/scmereg_full/model.py`](../src/scmereg_full/model.
 
 | Task | Cohort | Active DNAm Views | `n_hvg` | `batch_size` | `max / min / curr` Epochs | Splits / Seeds | Locked Config Snapshot |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Integration (Common)** | `GSE140493` | 2 mCG (Prom, Body) | 4,000 | 64 | `400 / 180 / 200` | 5 model seeds × 5 k-means seeds | [`configs/GSE140493/integration_common_seed42.json`](../configs/GSE140493/integration_common_seed42.json) |
-| **Integration (Full / CUX2)** | `GSE140493` | 6 mCG/mCH | 4,000 | 64 | `400 / 180 / 200` | seed 42 (Leiden res 1.45) | [`configs/GSE140493/integration_full_seed42.json`](../configs/GSE140493/integration_full_seed42.json) |
-| **Integration (Common)** | `MouseEmbryo` | 2 mCG (Prom, Body) | 4,000 | 64 | `260 / 140 / 150` | 3 model seeds (`42, 73, 101`) × 5 k-means seeds | [`configs/MouseEmbryo/integration_common_seed42.json`](../configs/MouseEmbryo/integration_common_seed42.json) |
-| **Integration (Full / Fig. 7b)** | `MouseEmbryo` | 3 mCG (+ Enh) | 4,000 | 64 | `260 / 140 / 150` | 3 model seeds (`42, 73, 101`) | [`configs/MouseEmbryo/integration_full_seed42.json`](../configs/MouseEmbryo/integration_full_seed42.json) |
-| **Integration (Common)** | `PBMC WTJW969` | 2 mCG (Prom, Body) | 4,000 | 64 | `400 / 180 / 200` | seed 42 (label-free 15-NN & Leiden res 0.7) | [`configs/PBMC/integration_common_seed42.json`](../configs/PBMC/integration_common_seed42.json) |
-| **Integration (Full)** | `PBMC WTJW969` | 3 mCG (+ Enh) | 2,000 | 64 | `400 / 180 / 200` | seed 42 | [`configs/PBMC/integration_full_seed42.json`](../configs/PBMC/integration_full_seed42.json) |
-| **Unseen-Cell Prediction** | `GSE140493` | 6 mCG/mCH | 8,000 | 64 | `400 / 180 / 200` | `KFold(5, shuffle=True, random_state=42)` + 10% inner val | [`configs/GSE140493/unseen_cell_fold0.json`](../configs/GSE140493/unseen_cell_fold0.json) |
-| **Unseen-Cell Prediction** | `PBMC WTJW969` | 3 mCG (+ Enh) | 7,000 | 64 | `400 / 180 / 200` | 5-fold + 10% inner val | [`configs/PBMC/unseen_cell_fold0.json`](../configs/PBMC/unseen_cell_fold0.json) |
-| **Unseen-Cell Prediction** | `MouseEmbryo` | 3 mCG (+ Enh) | 4,000 | **16** (step-matched) | `260 / 70 / 80` | 5-fold (`31` steps/epoch vs `49` on `GSE140493`) | [`configs/MouseEmbryo/unseen_cell_bs16_fold0.json`](../configs/MouseEmbryo/unseen_cell_bs16_fold0.json) |
-| **Same-Cell Masking (10–90%)** | `GSE140493` | 6 mCG/mCH | 8,000 | 64 | `400 / 180 / 200` | 5 nested mask levels (`10, 30, 50, 70, 90%`; 3 seeds) | [`configs/GSE140493/same_cell_mask50.json`](../configs/GSE140493/same_cell_mask50.json) |
-| **Same-Cell Masking (10–90%)** | `PBMC WTJW969` | 3 mCG (+ Enh) | 7,000 | 64 | `400 / 180 / 200` | 5 nested mask levels (`10, 30, 50, 70, 90%`) | [`configs/PBMC/same_cell_mask50.json`](../configs/PBMC/same_cell_mask50.json) |
-| **Same-Cell Masking (10–90%)** | `MouseEmbryo` | 3 mCG (+ Enh) | 4,000 | **16** | `200 / 25 / 40` | 5 nested mask levels (`10, 30, 50, 70, 90%`) | [`configs/MouseEmbryo/same_cell_mask50_bs16.json`](../configs/MouseEmbryo/same_cell_mask50_bs16.json) |
-| **Cross-Donor LODO & OF1A** | `GSE140493 ↔ OF1A` | 6 mCG/mCH | 8,000 | 64 | `400 / 180 / 200` | 2-fold reciprocal LODO + 5-fold frozen zero-shot ensemble | [`configs/OF1A/lodo_UMB5580_to_UMB5577.json`](../configs/OF1A/lodo_UMB5580_to_UMB5577.json) |
-| **Causal Ablations (Fig. 7a, S9)** | `GSE140493` | 6 mCG/mCH | 8,000 / 4,000 | 64 | `400 / 180 / 200` | 5-fold (`w/o gate`, `w/o cov.`, `MSE`) & 5-seed (`GCCA+graph`, `InfoNCE`) | [`configs/Ablations/`](../configs/Ablations/) |
+| **Integration (Common)** | `GSE140493` | 2 mCG (Prom, Body) | 4,000 | 64 | `400 / 180 / 200` | 5 model seeds × 5 k-means seeds | [`data/configs/GSE140493/integration_common_seed42.json`](../data/configs/GSE140493/integration_common_seed42.json) |
+| **Integration (Full / CUX2)** | `GSE140493` | 6 mCG/mCH | 4,000 | 64 | `400 / 180 / 200` | seed 42 (Leiden res 1.45) | [`data/configs/GSE140493/integration_full_seed42.json`](../data/configs/GSE140493/integration_full_seed42.json) |
+| **Integration (Common)** | `MouseEmbryo` | 2 mCG (Prom, Body) | 4,000 | 64 | `260 / 140 / 150` | 3 model seeds (`42, 73, 101`) × 5 k-means seeds | [`data/configs/MouseEmbryo/integration_common_seed42.json`](../data/configs/MouseEmbryo/integration_common_seed42.json) |
+| **Integration (Full / Fig. 7b)** | `MouseEmbryo` | 3 mCG (+ Enh) | 4,000 | 64 | `260 / 140 / 150` | 3 model seeds (`42, 73, 101`) | [`data/configs/MouseEmbryo/integration_full_seed42.json`](../data/configs/MouseEmbryo/integration_full_seed42.json) |
+| **Integration (Common)** | `PBMC WTJW969` | 2 mCG (Prom, Body) | 4,000 | 64 | `400 / 180 / 200` | seed 42 (label-free 15-NN & Leiden res 0.7) | [`data/configs/PBMC/integration_common_seed42.json`](../data/configs/PBMC/integration_common_seed42.json) |
+| **Integration (Full)** | `PBMC WTJW969` | 3 mCG (+ Enh) | 2,000 | 64 | `400 / 180 / 200` | seed 42 | [`data/configs/PBMC/integration_full_seed42.json`](../data/configs/PBMC/integration_full_seed42.json) |
+| **Unseen-Cell Prediction** | `GSE140493` | 6 mCG/mCH | 8,000 | 64 | `400 / 180 / 200` | `KFold(5, shuffle=True, random_state=42)` + 10% inner val | [`data/configs/GSE140493/unseen_cell_fold0.json`](../data/configs/GSE140493/unseen_cell_fold0.json) |
+| **Unseen-Cell Prediction** | `PBMC WTJW969` | 3 mCG (+ Enh) | 7,000 | 64 | `400 / 180 / 200` | 5-fold + 10% inner val | [`data/configs/PBMC/unseen_cell_fold0.json`](../data/configs/PBMC/unseen_cell_fold0.json) |
+| **Unseen-Cell Prediction** | `MouseEmbryo` | 3 mCG (+ Enh) | 4,000 | **16** (step-matched) | `260 / 70 / 80` | 5-fold (`31` steps/epoch vs `49` on `GSE140493`) | [`data/configs/MouseEmbryo/unseen_cell_bs16_fold0.json`](../data/configs/MouseEmbryo/unseen_cell_bs16_fold0.json) |
+| **Same-Cell Masking (10–90%)** | `GSE140493` | 6 mCG/mCH | 8,000 | 64 | `400 / 180 / 200` | 5 nested mask levels (`10, 30, 50, 70, 90%`; 3 seeds) | [`data/configs/GSE140493/same_cell_mask50.json`](../data/configs/GSE140493/same_cell_mask50.json) |
+| **Same-Cell Masking (10–90%)** | `PBMC WTJW969` | 3 mCG (+ Enh) | 7,000 | 64 | `400 / 180 / 200` | 5 nested mask levels (`10, 30, 50, 70, 90%`) | [`data/configs/PBMC/same_cell_mask50.json`](../data/configs/PBMC/same_cell_mask50.json) |
+| **Same-Cell Masking (10–90%)** | `MouseEmbryo` | 3 mCG (+ Enh) | 4,000 | **16** | `200 / 25 / 40` | 5 nested mask levels (`10, 30, 50, 70, 90%`) | [`data/configs/MouseEmbryo/same_cell_mask50_bs16.json`](../data/configs/MouseEmbryo/same_cell_mask50_bs16.json) |
+| **Cross-Donor LODO & OF1A** | `GSE140493 ↔ OF1A` | 6 mCG/mCH | 8,000 | 64 | `400 / 180 / 200` | 2-fold reciprocal LODO + 5-fold frozen zero-shot ensemble | [`data/configs/OF1A/lodo_UMB5580_to_UMB5577.json`](../data/configs/OF1A/lodo_UMB5580_to_UMB5577.json) |
+| **Causal Ablations (Fig. 7a, S9)** | `GSE140493` | 6 mCG/mCH | 8,000 / 4,000 | 64 | `400 / 180 / 200` | 5-fold (`w/o gate`, `w/o cov.`, `MSE`) & 5-seed (`GCCA+graph`, `InfoNCE`) | [`data/configs/Ablations/`](../data/configs/Ablations/) |
 
 ---
 

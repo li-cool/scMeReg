@@ -10,12 +10,12 @@
 
 By decoupling promoter, gene-body, and enhancer views across CpG (mCG) and non-CpG (mCH) contexts, fusing available modalities via coverage-adaptive gating, and modeling observed methylated counts with a **sparse conditional Beta–Binomial likelihood** (strictly omitting unobserved $C_{ir} = 0$ entries without zero- or mean-imputation), **scMeReg** unifies:
 
-- **Cross-species multimodal integration** and epigenomics-driven subpopulation discovery (**Fig. 2**)
-- **Unseen-cell multi-region mCG/mCH prediction** resolving enhancer $\Delta\mathrm{mCG}$ mean collapse (**Fig. 3**)
-- **Same-cell 10%–90% sparse regional masking imputation** preserving cell structure and DMRs (**Fig. 4**)
-- **Cross-donor and zero-shot cross-platform/cross-genome transfer** (`snmCAT-seq hg19 → snmCT-seq GRCh38`, **Fig. 5**)
-- **Pure-RNA zero-shot developmental epigenetic decoding** corroborated by real methylomes and snATAC-seq (**Fig. 6**)
-- **Mechanistic interpretability and calibrated per-entry predictive uncertainty** ($\mathrm{SD}_{\mathrm{total}}$, **Fig. 7**)
+- **Cross-species multimodal integration** and epigenomics-driven subpopulation discovery
+- **Unseen-cell multi-region mCG/mCH prediction** resolving enhancer $\Delta\mathrm{mCG}$ mean collapse
+- **Same-cell 10%–90% sparse regional masking imputation** preserving cell structure and DMRs
+- **Cross-donor and zero-shot cross-platform/cross-genome transfer** (`snmCAT-seq hg19 → snmCT-seq GRCh38`)
+- **Pure-RNA zero-shot developmental epigenetic decoding** corroborated by real methylomes and snATAC-seq
+- **Mechanistic interpretability and calibrated per-entry predictive uncertainty** ($\mathrm{SD}_{\mathrm{total}}$)
 
 ---
 
@@ -23,13 +23,12 @@ By decoupling promoter, gene-body, and enhancer views across CpG (mCG) and non-C
 
 ```text
 scMeReg/
-├── src/scmereg_full/    # Core scMeReg Python package (model.py SHA-256: c195b6e2d90a)
-├── configs/             # Locked JSON experiment configurations across all cohorts & tasks
-├── source_data/         # Lightweight numerical source tables organized by Figure (Figs. 2–7)
-├── scripts/             # Core training/evaluation entrypoints and manuscript plotting scripts
-├── examples/            # Self-contained CPU smoke test (run_smoke_test.py)
+├── scmereg_full/        # Main scMeReg Python package (model.py SHA-256: c195b6e2d90a)
+├── data/                # Dataset accession guide and locked cohort/task JSON configs
+├── evaluation/          # Method benchmarking CLI, task evaluation scripts, and numerical tables
+├── experiments/         # Biological case studies (postnatal PFC decoding) and CPU smoke test
+├── docs/                # Usage tutorials, hyperparameter specs, and figure-to-table index
 ├── tests/               # Unit tests for model, preprocessing, and cross-validation (pytest)
-├── docs/                # Tutorials, hyperparameter specs, source-data map, and data availability
 ├── env/                 # Optional pinned pip requirement lists (training / evaluation / scib)
 ├── env.yaml             # Reproducible Conda environment specification
 ├── pyproject.toml       # Editable package metadata
@@ -66,17 +65,17 @@ pip install -e .
 # Optional pinned requirements for training / evaluation / scIB
 pip install -r env/requirements-training.txt
 pip install -r env/requirements-evaluation.txt
-# pip install -r env/requirements-scib.txt   # optional for Fig. 2c scIB metrics
+# pip install -r env/requirements-scib.txt   # optional for scIB graph metrics
 ```
 
 ---
 
 ## Usage and tutorials
 
-Run the self-contained CPU smoke test (~5 seconds) to verify installation, paired coverage-adaptive gating, zero-shot RNA-only inference, Beta–Binomial + Monte Carlo uncertainty ($\mathrm{SD}_{\mathrm{total}}$), and bundled source tables:
+Run the self-contained CPU smoke test (~5 seconds) to verify installation, paired coverage-adaptive gating, zero-shot RNA-only inference, Beta–Binomial + Monte Carlo uncertainty ($\mathrm{SD}_{\mathrm{total}}$), and bundled benchmark tables:
 
 ```bash
-python examples/run_smoke_test.py
+python experiments/run_smoke_test.py
 ```
 
 For step-by-step usage examples (data formatting, paired integration, RNA-only cross-modal prediction, uncertainty QC filtering, and practical cohort guidance), see **[docs/TUTORIAL.md](docs/TUTORIAL.md)**.
@@ -96,28 +95,31 @@ pytest -q
 
 ## Reproduce results
 
-To reproduce the exact codebase and locked configurations used in the manuscript, check out release tag `v1.0.0`:
+To reproduce the exact codebase, benchmarks, and case studies reported in the manuscript, follow the workflow below (analogous to `gao-lab/GLUE`):
 
-```bash
-git checkout tags/v1.0.0
-```
+1. Check out release tag `v1.0.0`:
+   ```bash
+   git checkout tags/v1.0.0
+   ```
+2. Create the Python environment from `env.yaml` and install `scmereg_full` in editable mode.
+3. Prepare input datasets following **[data/README.md](data/README.md)** and **[data/DATA_AVAILABILITY.md](data/DATA_AVAILABILITY.md)** (locked configurations are under [`data/configs/`](data/configs/)).
+4. Run method benchmarks under **[evaluation/](evaluation/README.md)** (single GPU; peak VRAM **0.9–1.1 GB** across all tasks: **6.3 min/fold** on `MouseEmbryo`, **14.4 min/fold** on `PBMC`, **35.7 min/fold** on `GSE140493`).
+5. Run biological case studies under **[experiments/](experiments/README.md)**.
 
-All experiments run on a **single GPU** (benchmarked on 1× NVIDIA A100-40GB PCIe; peak VRAM **0.9–1.1 GB** across all tasks: **6.3 min/fold** on `MouseEmbryo`, **14.4 min/fold** on `PBMC`, **35.7 min/fold** on `GSE140493`).
-
-| Manuscript Figure | Core Analysis | Source Data | Scripts |
-| :--- | :--- | :--- | :--- |
-| **Fig. 1** | Method overview & statistical mismatches | [`src/scmereg_full/model.py`](src/scmereg_full/model.py), [`configs/`](configs/) | Conceptual schematic |
-| **Fig. 2** & **Figs. S1–S3** | 10-method cross-species integration & `CUX2` subpopulations | [`source_data/Fig2_integration/`](source_data/Fig2_integration/) | [`scripts/plotting/Fig2_integration/`](scripts/plotting/Fig2_integration/) |
-| **Fig. 3** & **Figs. S4–S5** | 5-core-method unseen-cell prediction & enhancer $\Delta\mathrm{mCG}$ DMRs | [`source_data/Fig3_unseen_cell_prediction/`](source_data/Fig3_unseen_cell_prediction/) | [`scripts/plotting/Fig3_unseen_cell_prediction/`](scripts/plotting/Fig3_unseen_cell_prediction/) |
-| **Fig. 4** & **Figs. S7–S8** | 10%–90% same-cell sparse regional masking imputation | [`source_data/Fig4_same_cell_imputation/`](source_data/Fig4_same_cell_imputation/) | [`scripts/plotting/Fig4_same_cell_imputation/`](scripts/plotting/Fig4_same_cell_imputation/) |
-| **Fig. 5** & **Suppl. OF1A** | Cross-donor LODO & zero-shot `GSE140493 → OF1A` transfer | [`source_data/Fig5_cross_donor_and_OF1A_transfer/`](source_data/Fig5_cross_donor_and_OF1A_transfer/) | [`scripts/plotting/Fig5_cross_donor_and_OF1A_transfer/`](scripts/plotting/Fig5_cross_donor_and_OF1A_transfer/) |
-| **Fig. 6** & **Fig. S6** | Pure-RNA postnatal PFC decoding (`Herring`, `GSE213950`, snATAC-seq) | [`source_data/Fig6_postnatal_development/`](source_data/Fig6_postnatal_development/) | [`scripts/plotting/Fig6_postnatal_development/`](scripts/plotting/Fig6_postnatal_development/) |
-| **Fig. 7** & **Figs. S9–S10** | Causal ablations, cross-species gating/$\kappa_r$, uncertainty, HVG & runtime | [`source_data/Fig7_ablation_mechanism_uncertainty/`](source_data/Fig7_ablation_mechanism_uncertainty/) | [`scripts/plotting/Fig7_ablation_mechanism_uncertainty/`](scripts/plotting/Fig7_ablation_mechanism_uncertainty/) |
+| Task Module | Directory | Manuscript Correspondence |
+| :--- | :--- | :--- |
+| **Core Model & Architecture** | [`scmereg_full/model.py`](scmereg_full/model.py), [`data/configs/`](data/configs/) | **Fig. 1** |
+| **Multimodal Integration** | [`evaluation/integration/`](evaluation/integration/) | **Fig. 2** & **Figs. S1–S3** |
+| **Unseen-Cell Prediction** | [`evaluation/unseen_cell_prediction/`](evaluation/unseen_cell_prediction/) | **Fig. 3** & **Figs. S4–S5** |
+| **Same-Cell Masking Imputation** | [`evaluation/same_cell_imputation/`](evaluation/same_cell_imputation/) | **Fig. 4** & **Figs. S7–S8** |
+| **Cross-Donor & Cross-Platform Transfer** | [`evaluation/cross_platform_transfer/`](evaluation/cross_platform_transfer/) | **Fig. 5** |
+| **Postnatal PFC Developmental Decoding** | [`experiments/postnatal_development/`](experiments/postnatal_development/) | **Fig. 6** & **Fig. S6** |
+| **Causal Ablations, Audits & Uncertainty** | [`evaluation/ablation_and_uncertainty/`](evaluation/ablation_and_uncertainty/) | **Fig. 7** & **Figs. S9–S10** |
 
 Detailed documentation:
 - Full hyperparameter and training specifications: **[docs/EXPERIMENTS_AND_HYPERPARAMETERS.md](docs/EXPERIMENTS_AND_HYPERPARAMETERS.md)**
 - Complete figure-to-table index: **[docs/SOURCE_DATA.md](docs/SOURCE_DATA.md)**
-- Public GEO accessions and Zenodo large-asset guide: **[docs/DATA_AVAILABILITY.md](docs/DATA_AVAILABILITY.md)**
+- Public GEO accessions and Zenodo large-asset guide: **[data/DATA_AVAILABILITY.md](data/DATA_AVAILABILITY.md)**
 
 ---
 

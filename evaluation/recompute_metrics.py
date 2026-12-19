@@ -17,8 +17,8 @@ from sklearn.metrics import (
 )
 from threadpoolctl import threadpool_limits
 
-ROOT = Path(__file__).resolve().parents[2]
-TABLES = ROOT / "source_data/Fig2_integration"
+ROOT = Path(__file__).resolve().parents[1]
+TABLES = ROOT / "evaluation/integration/tables"
 INDEX = ROOT / "data/benchmark"
 CLUSTER = ["ARI", "NMI", "AMI", "FMI", "ACC"]
 BIO = ["label_asw", "clisi", "kmeans_nmi"]

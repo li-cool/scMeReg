@@ -91,7 +91,7 @@ def evaluation_identity(directory):
     config = json.loads((directory / 'config.json').read_text())
     identity = {'config': digest_json(config), 'source': core_source_fingerprint(),
                 'checkpoint': sha256_file(directory / 'training/best_label_free.pt')}
-    scripts = Path(__file__).resolve().parents[2] / 'scripts'
+    scripts = Path(__file__).resolve().parents[1] / 'evaluation'
     identity['evaluation_source'] = {name: sha256_file(scripts / name) for name in
         ('run_matched_mask_single_split.py', 'run_cell_holdout_mask_curve.py',
          'evaluate_masked_methylation_prediction.py')}
