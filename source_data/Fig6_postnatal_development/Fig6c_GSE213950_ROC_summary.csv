@@ -1,0 +1,6 @@
+major_clust,view,label,n,n_hypo,n_hyper,auroc
+L2-3_CUX2,enhancer_mCG,CUX2 Enh.,1209,944,265,0.9858090821874
+L4_RORB,enhancer_mCG,RORB Enh.,510,314,196,0.9670479656830886
+L2-3_CUX2,promoter_mCG,CUX2 Prom.,765,528,237,0.8624696330392533
+L2-3_CUX2,gene_body_mCG,CUX2 Body,815,447,368,0.850549557436047
+Astro,enhancer_mCG,Astro Enh.,910,820,90,0.8379268292682926

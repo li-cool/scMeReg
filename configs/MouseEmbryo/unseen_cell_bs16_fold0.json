@@ -1,0 +1,119 @@
+{
+  "protocol_version": "scmereg_full_v1.0",
+  "dataset": {
+    "name": "MouseEmbryo_UNSEEN_FOLD0_BS16",
+    "input_h5ad": "<PROJECT_ROOT>/data/mouse_embryo_scNMT/mouse_embryo_mm10_paired.h5ad",
+    "prepared_directory": "<PROJECT_ROOT>/mouse_embryo_benchmark/fig4_unseen_cell_bs16/fold_0/train_prepared"
+  },
+  "seed": 42,
+  "preprocessing": {
+    "rna": {
+      "n_hvg": 4000,
+      "minimum_detected_cells": 10,
+      "minimum_detected_fraction": 0.01,
+      "minimum_total_counts": 20,
+      "target_sum": 10000.0,
+      "pca_components": 50
+    },
+    "methylation": {
+      "minimum_observed_cells": 15,
+      "minimum_observed_fraction": 0.0,
+      "minimum_total_coverage": 30,
+      "beta_prior_strength": 10.0,
+      "pca_components": 50,
+      "selection_method": "svr_residual",
+      "selection_fraction": 0.1,
+      "minimum_selected_features": 4000,
+      "svr_maximum_training_features": 12000,
+      "svr_seed": 42,
+      "selected_features": {
+        "promoter_mCG": 6000,
+        "gene_body_mCG": 6000,
+        "enhancer_mCG": 10000
+      }
+    },
+    "cell_graph": {
+      "neighbors": 15,
+      "mutual": false,
+      "construction": "symmetric_knn_union",
+      "metric": "cosine",
+      "maximum_degree_multiplier": 10,
+      "include_views": [
+        "rna",
+        "promoter_mCG",
+        "gene_body_mCG"
+      ]
+    },
+    "row_chunk_size": 690,
+    "feature_chunk_size": 32768
+  },
+  "model": {
+    "latent_dim": 32,
+    "private_dim": 16,
+    "hidden_dim": 256,
+    "encoder_dropout": 0.1,
+    "gate_prior_mix": 0.25,
+    "methylation_backbone_views": [
+      "promoter_mCG",
+      "gene_body_mCG"
+    ],
+    "auxiliary_view_weights": {
+      "enhancer_mCG": 0.5
+    },
+    "rna_library_mode": "selected_genes"
+  },
+  "training": {
+    "output_directory": "<PROJECT_ROOT>/mouse_embryo_benchmark/fig4_unseen_cell_bs16/fold_0/training",
+    "device": "cuda",
+    "mixed_precision": true,
+    "batch_size": 16,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.0001,
+    "max_epochs": 260,
+    "curriculum_reference_epochs": 80,
+    "minimum_epochs": 70,
+    "early_stopping_patience": 25,
+    "early_stopping_relative_delta": 0.001,
+    "selection_smoothing_window": 5,
+    "representation_check_interval": 10,
+    "checkpoint_interval": 25,
+    "resume_checkpoint_interval": 5,
+    "gradient_clip_norm": 5.0,
+    "loss_weights": {
+      "rna_reconstruction": 1.0,
+      "methylation_reconstruction": 1.0,
+      "kl": 0.001,
+      "cca_anchor": 0.2,
+      "paired_contrastive": 0.1,
+      "cell_graph": 0.05,
+      "feature_graph": 0.01,
+      "gate_entropy": 0.001
+    },
+    "cell_holdout": {
+      "protocol": "fivefold_72train_08validation_20test_rna_only_v1",
+      "fold": 0,
+      "model_seed": 42,
+      "outer_split_seed": 42,
+      "train_mask_fraction": 0.0,
+      "validation_mask_fraction": 1.0,
+      "test_mask_fraction": 1.0,
+      "train_fraction": 0.72,
+      "validation_fraction": 0.08,
+      "test_fraction": 0.2,
+      "test_cells_used_for_training": false,
+      "test_used_for_checkpoint_selection": false,
+      "features_and_statistics_fit_on_training_cells_only": true
+    }
+  },
+  "validation_selection": {
+    "metric": "macro_view_rna_only_beta_binomial_nll",
+    "start_epoch": 140,
+    "patience": 30,
+    "relative_delta": 0.001,
+    "prepared_directory": "<PROJECT_ROOT>/mouse_embryo_benchmark/fig4_unseen_cell_bs16/fold_0/validation_prepared",
+    "truth_directory": "<PROJECT_ROOT>/mouse_embryo_benchmark/fig4_unseen_cell_bs16/fold_0/validation_truth",
+    "validation_every_n_epochs": 1,
+    "save_actual_minimum": true,
+    "health_gate_filter": false
+  }
+}

@@ -1,0 +1,13 @@
+region,rule,cohort,ct,mcg_state,total,up,NS,down
+promoter,trend,all,L2-3_CUX2,down,391,62,306,23
+promoter,trend,all,L4_RORB,down,279,56,209,14
+promoter,trend,all,L5-6_THEMIS,down,339,50,278,11
+promoter,trend,all,L5-6_TLE4,down,136,14,122,0
+gene_body,trend,all,L2-3_CUX2,down,463,51,379,33
+gene_body,trend,all,L4_RORB,down,259,24,220,15
+gene_body,trend,all,L5-6_THEMIS,down,389,34,337,18
+gene_body,trend,all,L5-6_TLE4,down,129,5,118,6
+enhancer,trend,all,L2-3_CUX2,down,380,92,271,17
+enhancer,trend,all,L4_RORB,down,285,68,209,8
+enhancer,trend,all,L5-6_THEMIS,down,354,73,277,4
+enhancer,trend,all,L5-6_TLE4,down,133,21,111,1

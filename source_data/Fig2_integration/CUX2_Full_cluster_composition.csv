@@ -1,0 +1,17 @@
+current_full_cluster,n_cells,n_CUX2,CUX2_fraction,eligible_CUX2_cluster
+0,652,633,0.9708588957055214,True
+1,518,62,0.11969111969111969,False
+10,191,0,0.0,False
+11,168,0,0.0,False
+12,155,0,0.0,False
+13,99,0,0.0,False
+14,53,0,0.0,False
+15,50,0,0.0,False
+2,484,0,0.0,False
+3,338,0,0.0,False
+4,326,0,0.0,False
+5,317,0,0.0,False
+6,269,232,0.862453531598513,True
+7,268,0,0.0,False
+8,254,0,0.0,False
+9,215,1,0.004651162790697674,False

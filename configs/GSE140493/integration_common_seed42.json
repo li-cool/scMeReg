@@ -1,0 +1,90 @@
+{
+  "protocol_version": "scmereg_full_v1.0_strict_common_benchmark",
+  "dataset": {
+    "name": "GSE140493_STRICT_COMMON",
+    "input_h5ad": "<PROJECT_ROOT>/data/gse140493/gse140493.h5ad",
+    "prepared_directory": "<PROJECT_ROOT>/benchmark/GSE140493_7METHOD_V1/inputs/scmereg_common_prepared"
+  },
+  "seed": 42,
+  "preprocessing": {
+    "rna": {
+      "n_hvg": 4000,
+      "minimum_detected_cells": 20,
+      "minimum_detected_fraction": 0.01,
+      "minimum_total_counts": 50,
+      "target_sum": 10000.0,
+      "pca_components": 50
+    },
+    "methylation": {
+      "minimum_observed_cells": 20,
+      "minimum_observed_fraction": 0.1,
+      "minimum_total_coverage": 50,
+      "beta_prior_strength": 10.0,
+      "pca_components": 50,
+      "selection_method": "svr_residual",
+      "selection_fraction": 0.1,
+      "minimum_selected_features": 4000,
+      "svr_maximum_training_features": 12000,
+      "svr_seed": 42,
+      "selected_features": {
+        "promoter_mCG": 5891,
+        "gene_body_mCG": 4632
+      }
+    },
+    "cell_graph": {
+      "neighbors": 15,
+      "mutual": false,
+      "construction": "symmetric_knn_union",
+      "metric": "cosine",
+      "maximum_degree_multiplier": 10,
+      "include_views": [
+        "rna",
+        "promoter_mCG",
+        "gene_body_mCG"
+      ]
+    },
+    "row_chunk_size": 128,
+    "feature_chunk_size": 128
+  },
+  "model": {
+    "latent_dim": 32,
+    "private_dim": 16,
+    "hidden_dim": 256,
+    "encoder_dropout": 0.1,
+    "gate_prior_mix": 0.25,
+    "methylation_backbone_views": [
+      "promoter_mCG",
+      "gene_body_mCG"
+    ],
+    "auxiliary_view_weights": {},
+    "rna_library_mode": "selected_genes"
+  },
+  "training": {
+    "output_directory": "<PROJECT_ROOT>/runs/corrected_20261025/GSE140493_BENCHMARK_SCMEREG_COMMON_SEED42",
+    "device": "cuda",
+    "mixed_precision": true,
+    "batch_size": 64,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.0001,
+    "max_epochs": 400,
+    "curriculum_reference_epochs": 200,
+    "minimum_epochs": 180,
+    "early_stopping_patience": 30,
+    "early_stopping_relative_delta": 0.001,
+    "selection_smoothing_window": 5,
+    "representation_check_interval": 10,
+    "checkpoint_interval": 25,
+    "resume_checkpoint_interval": 5,
+    "gradient_clip_norm": 5.0,
+    "loss_weights": {
+      "rna_reconstruction": 1.0,
+      "methylation_reconstruction": 1.0,
+      "kl": 0.001,
+      "cca_anchor": 0.2,
+      "paired_contrastive": 0.1,
+      "cell_graph": 0.05,
+      "feature_graph": 0.01,
+      "gate_entropy": 0.001
+    }
+  }
+}

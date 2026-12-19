@@ -1,0 +1,8 @@
+step,n,previous,criterion
+all,4692,4692,All modelled enhancers
+strong,883,4692,"Predicted decline ≥25 pp, age q < 0.05"
+only,423,883,Threshold met only in CUX2
+biased,188,423,Steeper decline than in each other subtype
+robust,52,188,Retained in all 20 donor omissions
+confirmed,44,52,Overlap with adult-low mCG DMRs
+open,43,44,Higher measured ATAC in older donors

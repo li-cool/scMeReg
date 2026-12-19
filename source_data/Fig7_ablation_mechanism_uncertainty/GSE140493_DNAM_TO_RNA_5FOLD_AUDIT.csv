@@ -1,0 +1,6 @@
+fold,n_test_cells,cell_pearson_dnam2rna,cell_pearson_gene_mean,cell_spearman_dnam2rna,cell_spearman_gene_mean,gene_pearson_all_hvg,gene_pearson_top500_hvg,translated_rna_ARI,translated_rna_NMI,dnam_only_latent_ARI,dnam_only_latent_NMI,mae_log1p_dnam2rna,mae_log1p_gene_mean
+0,872,0.4397,0.5633,0.4136,0.4813,0.0455,0.2144,0.2015,0.4746,0.2065,0.4654,0.7557,0.2726
+1,872,0.426,0.5618,0.4048,0.4815,0.0521,0.2349,0.2315,0.4753,0.2154,0.4661,0.766,0.2727
+2,871,0.4467,0.5614,0.4167,0.4731,0.052,0.2243,0.2122,0.4848,0.2058,0.4817,0.7599,0.2716
+3,871,0.4277,0.5624,0.408,0.481,0.0497,0.2041,0.2415,0.478,0.2042,0.4771,0.7666,0.2727
+4,871,0.4474,0.5659,0.4256,0.4792,0.0527,0.2169,0.2131,0.479,0.1968,0.4704,0.757,0.2704

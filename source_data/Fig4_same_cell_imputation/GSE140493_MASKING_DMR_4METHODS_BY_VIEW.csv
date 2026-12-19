@@ -1,0 +1,181 @@
+view,sample,mask_pct,method,seed,measured_dmrs,predicted_dmrs,same_dir,opp_dir
+promoter_mCG,Common test entries,10,scMeReg-Full,13,43,61,29,0
+promoter_mCG,All test entries per mask,10,scMeReg-Full,13,175,195,140,0
+promoter_mCG,Common test entries,10,scMeReg-Full,42,43,60,29,0
+promoter_mCG,All test entries per mask,10,scMeReg-Full,42,175,188,131,0
+promoter_mCG,Common test entries,10,scMeReg-Full,73,43,55,32,0
+promoter_mCG,All test entries per mask,10,scMeReg-Full,73,175,200,135,0
+promoter_mCG,Common test entries,10,scVAEIT,42,43,0,0,0
+promoter_mCG,All test entries per mask,10,scVAEIT,42,175,2,2,0
+promoter_mCG,Common test entries,10,KNNImputer,42,43,33,9,0
+promoter_mCG,All test entries per mask,10,KNNImputer,42,175,75,31,0
+promoter_mCG,Common test entries,10,RNA-kNN,42,43,29,14,0
+promoter_mCG,All test entries per mask,10,RNA-kNN,42,175,104,62,0
+promoter_mCG,Common test entries,30,scMeReg-Full,13,43,51,26,0
+promoter_mCG,All test entries per mask,30,scMeReg-Full,13,964,826,656,0
+promoter_mCG,Common test entries,30,scMeReg-Full,42,43,62,28,0
+promoter_mCG,All test entries per mask,30,scMeReg-Full,42,964,846,683,0
+promoter_mCG,Common test entries,30,scMeReg-Full,73,43,57,27,0
+promoter_mCG,All test entries per mask,30,scMeReg-Full,73,964,833,671,0
+promoter_mCG,Common test entries,30,scVAEIT,42,43,0,0,0
+promoter_mCG,All test entries per mask,30,scVAEIT,42,964,5,5,0
+promoter_mCG,Common test entries,30,KNNImputer,42,43,27,11,0
+promoter_mCG,All test entries per mask,30,KNNImputer,42,964,273,130,0
+promoter_mCG,Common test entries,30,RNA-kNN,42,43,39,16,0
+promoter_mCG,All test entries per mask,30,RNA-kNN,42,964,558,291,0
+promoter_mCG,Common test entries,50,scMeReg-Full,13,43,62,31,0
+promoter_mCG,All test entries per mask,50,scMeReg-Full,13,1443,1272,988,0
+promoter_mCG,Common test entries,50,scMeReg-Full,42,43,62,30,0
+promoter_mCG,All test entries per mask,50,scMeReg-Full,42,1443,1271,988,0
+promoter_mCG,Common test entries,50,scMeReg-Full,73,43,56,29,0
+promoter_mCG,All test entries per mask,50,scMeReg-Full,73,1443,1282,986,0
+promoter_mCG,Common test entries,50,scVAEIT,42,43,0,0,0
+promoter_mCG,All test entries per mask,50,scVAEIT,42,1443,8,7,0
+promoter_mCG,Common test entries,50,KNNImputer,42,43,28,12,1
+promoter_mCG,All test entries per mask,50,KNNImputer,42,1443,420,253,0
+promoter_mCG,Common test entries,50,RNA-kNN,42,43,60,13,0
+promoter_mCG,All test entries per mask,50,RNA-kNN,42,1443,1237,484,0
+promoter_mCG,Common test entries,70,scMeReg-Full,13,43,57,29,0
+promoter_mCG,All test entries per mask,70,scMeReg-Full,13,1782,1604,1126,0
+promoter_mCG,Common test entries,70,scMeReg-Full,42,43,55,22,0
+promoter_mCG,All test entries per mask,70,scMeReg-Full,42,1782,1575,1120,0
+promoter_mCG,Common test entries,70,scMeReg-Full,73,43,52,24,0
+promoter_mCG,All test entries per mask,70,scMeReg-Full,73,1782,1650,1160,0
+promoter_mCG,Common test entries,70,scVAEIT,42,43,0,0,0
+promoter_mCG,All test entries per mask,70,scVAEIT,42,1782,8,8,0
+promoter_mCG,Common test entries,70,KNNImputer,42,43,43,22,0
+promoter_mCG,All test entries per mask,70,KNNImputer,42,1782,949,626,1
+promoter_mCG,Common test entries,70,RNA-kNN,42,43,90,10,0
+promoter_mCG,All test entries per mask,70,RNA-kNN,42,1782,2048,521,4
+promoter_mCG,Common test entries,90,scMeReg-Full,13,43,43,15,0
+promoter_mCG,All test entries per mask,90,scMeReg-Full,13,2104,1685,945,0
+promoter_mCG,Common test entries,90,scMeReg-Full,42,43,44,18,0
+promoter_mCG,All test entries per mask,90,scMeReg-Full,42,2104,1783,1001,0
+promoter_mCG,Common test entries,90,scMeReg-Full,73,43,39,17,0
+promoter_mCG,All test entries per mask,90,scMeReg-Full,73,2104,1777,967,0
+promoter_mCG,Common test entries,90,scVAEIT,42,43,1,1,0
+promoter_mCG,All test entries per mask,90,scVAEIT,42,2104,11,10,0
+promoter_mCG,Common test entries,90,KNNImputer,42,43,43,15,0
+promoter_mCG,All test entries per mask,90,KNNImputer,42,2104,998,578,0
+promoter_mCG,Common test entries,90,RNA-kNN,42,43,70,7,1
+promoter_mCG,All test entries per mask,90,RNA-kNN,42,2104,1673,208,7
+gene_body_mCG,Common test entries,10,scMeReg-Full,13,155,139,112,0
+gene_body_mCG,All test entries per mask,10,scMeReg-Full,13,283,269,212,0
+gene_body_mCG,Common test entries,10,scMeReg-Full,42,155,129,109,0
+gene_body_mCG,All test entries per mask,10,scMeReg-Full,42,283,250,200,0
+gene_body_mCG,Common test entries,10,scMeReg-Full,73,155,129,105,0
+gene_body_mCG,All test entries per mask,10,scMeReg-Full,73,283,256,200,0
+gene_body_mCG,Common test entries,10,scVAEIT,42,155,32,32,0
+gene_body_mCG,All test entries per mask,10,scVAEIT,42,283,72,70,0
+gene_body_mCG,Common test entries,10,KNNImputer,42,155,43,17,0
+gene_body_mCG,All test entries per mask,10,KNNImputer,42,283,87,32,0
+gene_body_mCG,Common test entries,10,RNA-kNN,42,155,45,34,0
+gene_body_mCG,All test entries per mask,10,RNA-kNN,42,283,90,52,0
+gene_body_mCG,Common test entries,30,scMeReg-Full,13,155,122,97,0
+gene_body_mCG,All test entries per mask,30,scMeReg-Full,13,600,574,442,0
+gene_body_mCG,Common test entries,30,scMeReg-Full,42,155,125,102,0
+gene_body_mCG,All test entries per mask,30,scMeReg-Full,42,600,592,453,0
+gene_body_mCG,Common test entries,30,scMeReg-Full,73,155,125,107,0
+gene_body_mCG,All test entries per mask,30,scMeReg-Full,73,600,578,439,0
+gene_body_mCG,Common test entries,30,scVAEIT,42,155,32,32,0
+gene_body_mCG,All test entries per mask,30,scVAEIT,42,600,99,95,0
+gene_body_mCG,Common test entries,30,KNNImputer,42,155,44,22,0
+gene_body_mCG,All test entries per mask,30,KNNImputer,42,600,252,131,0
+gene_body_mCG,Common test entries,30,RNA-kNN,42,155,51,30,0
+gene_body_mCG,All test entries per mask,30,RNA-kNN,42,600,304,147,0
+gene_body_mCG,Common test entries,50,scMeReg-Full,13,155,124,98,0
+gene_body_mCG,All test entries per mask,50,scMeReg-Full,13,879,835,652,0
+gene_body_mCG,Common test entries,50,scMeReg-Full,42,155,126,99,0
+gene_body_mCG,All test entries per mask,50,scMeReg-Full,42,879,836,648,0
+gene_body_mCG,Common test entries,50,scMeReg-Full,73,155,136,107,0
+gene_body_mCG,All test entries per mask,50,scMeReg-Full,73,879,811,635,0
+gene_body_mCG,Common test entries,50,scVAEIT,42,155,35,35,0
+gene_body_mCG,All test entries per mask,50,scVAEIT,42,879,96,90,0
+gene_body_mCG,Common test entries,50,KNNImputer,42,155,36,25,0
+gene_body_mCG,All test entries per mask,50,KNNImputer,42,879,368,242,0
+gene_body_mCG,Common test entries,50,RNA-kNN,42,155,55,28,0
+gene_body_mCG,All test entries per mask,50,RNA-kNN,42,879,571,232,4
+gene_body_mCG,Common test entries,70,scMeReg-Full,13,155,117,86,0
+gene_body_mCG,All test entries per mask,70,scMeReg-Full,13,1087,977,714,0
+gene_body_mCG,Common test entries,70,scMeReg-Full,42,155,123,94,0
+gene_body_mCG,All test entries per mask,70,scMeReg-Full,42,1087,1011,736,1
+gene_body_mCG,Common test entries,70,scMeReg-Full,73,155,121,97,0
+gene_body_mCG,All test entries per mask,70,scMeReg-Full,73,1087,997,734,0
+gene_body_mCG,Common test entries,70,scVAEIT,42,155,29,29,0
+gene_body_mCG,All test entries per mask,70,scVAEIT,42,1087,88,83,0
+gene_body_mCG,Common test entries,70,KNNImputer,42,155,57,35,0
+gene_body_mCG,All test entries per mask,70,KNNImputer,42,1087,564,383,0
+gene_body_mCG,Common test entries,70,RNA-kNN,42,155,98,31,0
+gene_body_mCG,All test entries per mask,70,RNA-kNN,42,1087,904,258,5
+gene_body_mCG,Common test entries,90,scMeReg-Full,13,155,88,53,0
+gene_body_mCG,All test entries per mask,90,scMeReg-Full,13,1295,1053,630,0
+gene_body_mCG,Common test entries,90,scMeReg-Full,42,155,101,65,0
+gene_body_mCG,All test entries per mask,90,scMeReg-Full,42,1295,1101,638,0
+gene_body_mCG,Common test entries,90,scMeReg-Full,73,155,89,57,0
+gene_body_mCG,All test entries per mask,90,scMeReg-Full,73,1295,1150,637,5
+gene_body_mCG,Common test entries,90,scVAEIT,42,155,31,31,0
+gene_body_mCG,All test entries per mask,90,scVAEIT,42,1295,91,86,0
+gene_body_mCG,Common test entries,90,KNNImputer,42,155,49,34,0
+gene_body_mCG,All test entries per mask,90,KNNImputer,42,1295,554,363,2
+gene_body_mCG,Common test entries,90,RNA-kNN,42,155,82,7,0
+gene_body_mCG,All test entries per mask,90,RNA-kNN,42,1295,781,102,2
+enhancer_mCG,Common test entries,10,scMeReg-Full,13,6,6,5,0
+enhancer_mCG,All test entries per mask,10,scMeReg-Full,13,87,93,79,0
+enhancer_mCG,Common test entries,10,scMeReg-Full,42,6,7,6,0
+enhancer_mCG,All test entries per mask,10,scMeReg-Full,42,87,97,80,0
+enhancer_mCG,Common test entries,10,scMeReg-Full,73,6,7,6,0
+enhancer_mCG,All test entries per mask,10,scMeReg-Full,73,87,94,78,0
+enhancer_mCG,Common test entries,10,scVAEIT,42,6,0,0,0
+enhancer_mCG,All test entries per mask,10,scVAEIT,42,87,0,0,0
+enhancer_mCG,Common test entries,10,KNNImputer,42,6,3,2,0
+enhancer_mCG,All test entries per mask,10,KNNImputer,42,87,54,48,0
+enhancer_mCG,Common test entries,10,RNA-kNN,42,6,4,3,0
+enhancer_mCG,All test entries per mask,10,RNA-kNN,42,87,49,40,0
+enhancer_mCG,Common test entries,30,scMeReg-Full,13,6,7,5,0
+enhancer_mCG,All test entries per mask,30,scMeReg-Full,13,1320,1282,1171,0
+enhancer_mCG,Common test entries,30,scMeReg-Full,42,6,8,6,0
+enhancer_mCG,All test entries per mask,30,scMeReg-Full,42,1320,1292,1166,0
+enhancer_mCG,Common test entries,30,scMeReg-Full,73,6,8,6,0
+enhancer_mCG,All test entries per mask,30,scMeReg-Full,73,1320,1309,1179,0
+enhancer_mCG,Common test entries,30,scVAEIT,42,6,0,0,0
+enhancer_mCG,All test entries per mask,30,scVAEIT,42,1320,16,16,0
+enhancer_mCG,Common test entries,30,KNNImputer,42,6,4,2,0
+enhancer_mCG,All test entries per mask,30,KNNImputer,42,1320,737,661,0
+enhancer_mCG,Common test entries,30,RNA-kNN,42,6,3,2,0
+enhancer_mCG,All test entries per mask,30,RNA-kNN,42,1320,673,570,2
+enhancer_mCG,Common test entries,50,scMeReg-Full,13,6,7,6,0
+enhancer_mCG,All test entries per mask,50,scMeReg-Full,13,3112,3015,2729,0
+enhancer_mCG,Common test entries,50,scMeReg-Full,42,6,6,4,0
+enhancer_mCG,All test entries per mask,50,scMeReg-Full,42,3112,3050,2741,0
+enhancer_mCG,Common test entries,50,scMeReg-Full,73,6,8,6,0
+enhancer_mCG,All test entries per mask,50,scMeReg-Full,73,3112,3040,2742,0
+enhancer_mCG,Common test entries,50,scVAEIT,42,6,0,0,0
+enhancer_mCG,All test entries per mask,50,scVAEIT,42,3112,35,35,0
+enhancer_mCG,Common test entries,50,KNNImputer,42,6,5,4,0
+enhancer_mCG,All test entries per mask,50,KNNImputer,42,3112,1988,1817,0
+enhancer_mCG,Common test entries,50,RNA-kNN,42,6,1,1,0
+enhancer_mCG,All test entries per mask,50,RNA-kNN,42,3112,1352,1123,3
+enhancer_mCG,Common test entries,70,scMeReg-Full,13,6,6,5,0
+enhancer_mCG,All test entries per mask,70,scMeReg-Full,13,4830,4554,4133,0
+enhancer_mCG,Common test entries,70,scMeReg-Full,42,6,6,5,0
+enhancer_mCG,All test entries per mask,70,scMeReg-Full,42,4830,4495,4079,0
+enhancer_mCG,Common test entries,70,scMeReg-Full,73,6,7,4,0
+enhancer_mCG,All test entries per mask,70,scMeReg-Full,73,4830,4525,4102,0
+enhancer_mCG,Common test entries,70,scVAEIT,42,6,0,0,0
+enhancer_mCG,All test entries per mask,70,scVAEIT,42,4830,62,62,0
+enhancer_mCG,Common test entries,70,KNNImputer,42,6,6,5,0
+enhancer_mCG,All test entries per mask,70,KNNImputer,42,4830,3608,3262,1
+enhancer_mCG,Common test entries,70,RNA-kNN,42,6,2,1,0
+enhancer_mCG,All test entries per mask,70,RNA-kNN,42,4830,1368,1087,6
+enhancer_mCG,Common test entries,90,scMeReg-Full,13,6,4,3,0
+enhancer_mCG,All test entries per mask,90,scMeReg-Full,13,6404,5488,4839,11
+enhancer_mCG,Common test entries,90,scMeReg-Full,42,6,7,6,0
+enhancer_mCG,All test entries per mask,90,scMeReg-Full,42,6404,5525,4935,7
+enhancer_mCG,Common test entries,90,scMeReg-Full,73,6,4,3,0
+enhancer_mCG,All test entries per mask,90,scMeReg-Full,73,6404,5450,4862,6
+enhancer_mCG,Common test entries,90,scVAEIT,42,6,0,0,0
+enhancer_mCG,All test entries per mask,90,scVAEIT,42,6404,150,146,0
+enhancer_mCG,Common test entries,90,KNNImputer,42,6,1,1,0
+enhancer_mCG,All test entries per mask,90,KNNImputer,42,6404,3448,3086,5
+enhancer_mCG,Common test entries,90,RNA-kNN,42,6,0,0,0
+enhancer_mCG,All test entries per mask,90,RNA-kNN,42,6404,457,322,11

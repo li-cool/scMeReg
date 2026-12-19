@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Large data, models, and local outputs (host on GEO / Zenodo instead)
+*.h5ad
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.bam
+*.tsv.gz
+data_raw/
+checkpoints/
+outputs/
+local_assets/
+.DS_Store

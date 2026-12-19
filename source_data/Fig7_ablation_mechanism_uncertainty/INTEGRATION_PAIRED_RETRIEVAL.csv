@@ -1,0 +1,7 @@
+variant,model_seed,Top-1 retrieval
+full,13,1.0
+no_contrastive,13,0.3929309157677301
+full,42,1.0
+no_contrastive,42,0.39729171448244205
+full,73,1.0
+no_contrastive,73,0.46591691530869866
