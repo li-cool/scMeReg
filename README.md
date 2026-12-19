@@ -1,5 +1,6 @@
 # scMeReg
 
+[![CI](https://github.com/li-cool/scMeReg/actions/workflows/ci.yml/badge.svg)](https://github.com/li-cool/scMeReg/actions/workflows/ci.yml)
 [![GitHub stars](https://img.shields.io/github/stars/li-cool/scMeReg?style=flat)](https://github.com/li-cool/scMeReg/stargazers)
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.4%2B-ee4c2c.svg)](https://pytorch.org/)
@@ -29,6 +30,7 @@ scMeReg/
 ├── examples/            # Self-contained CPU smoke test (run_smoke_test.py)
 ├── tests/               # Unit tests for model, preprocessing, and cross-validation (pytest)
 ├── docs/                # Tutorials, hyperparameter specs, source-data map, and data availability
+├── env/                 # Optional pinned pip requirement lists (training / evaluation / scib)
 ├── env.yaml             # Reproducible Conda environment specification
 ├── pyproject.toml       # Editable package metadata
 ├── LICENSE              # MIT License
@@ -62,9 +64,9 @@ cd scMeReg
 pip install -e .
 
 # Optional pinned requirements for training / evaluation / scIB
-pip install -r requirements-training.txt
-pip install -r requirements-evaluation.txt
-# pip install -r requirements-scib.txt   # optional for Fig. 2c scIB metrics
+pip install -r env/requirements-training.txt
+pip install -r env/requirements-evaluation.txt
+# pip install -r env/requirements-scib.txt   # optional for Fig. 2c scIB metrics
 ```
 
 ---
@@ -93,6 +95,12 @@ pytest -q
 ---
 
 ## Reproduce results
+
+To reproduce the exact codebase and locked configurations used in the manuscript, check out release tag `v1.0.0`:
+
+```bash
+git checkout tags/v1.0.0
+```
 
 All experiments run on a **single GPU** (benchmarked on 1× NVIDIA A100-40GB PCIe; peak VRAM **0.9–1.1 GB** across all tasks: **6.3 min/fold** on `MouseEmbryo`, **14.4 min/fold** on `PBMC`, **35.7 min/fold** on `GSE140493`).
 
