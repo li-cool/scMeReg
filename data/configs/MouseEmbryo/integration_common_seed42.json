@@ -1,0 +1,90 @@
+{
+  "dataset": {
+    "input_h5ad": "<PROJECT_ROOT>/data/mouse_embryo_scNMT/mouse_embryo_mm10_paired.h5ad",
+    "name": "MouseEmbryo_scNMT_Common",
+    "prepared_directory": "<PROJECT_ROOT>/data/prepared/MouseEmbryo/Common"
+  },
+  "model": {
+    "auxiliary_view_weights": {},
+    "encoder_dropout": 0.1,
+    "gate_prior_mix": 0.25,
+    "hidden_dim": 256,
+    "latent_dim": 32,
+    "methylation_backbone_views": [
+      "promoter_mCG",
+      "gene_body_mCG"
+    ],
+    "private_dim": 16,
+    "rna_library_mode": "selected_genes"
+  },
+  "preprocessing": {
+    "cell_graph": {
+      "construction": "symmetric_knn_union",
+      "include_views": [
+        "rna",
+        "promoter_mCG",
+        "gene_body_mCG"
+      ],
+      "maximum_degree_multiplier": 10,
+      "metric": "cosine",
+      "mutual": false,
+      "neighbors": 15
+    },
+    "feature_chunk_size": 32768,
+    "methylation": {
+      "beta_prior_strength": 10.0,
+      "minimum_observed_cells": 15,
+      "minimum_observed_fraction": 0.0,
+      "minimum_selected_features": 4000,
+      "minimum_total_coverage": 30,
+      "pca_components": 50,
+      "selected_features": {
+        "gene_body_mCG": 6000,
+        "promoter_mCG": 6000
+      },
+      "selection_fraction": 0.1,
+      "selection_method": "svr_residual",
+      "svr_maximum_training_features": 12000,
+      "svr_seed": 42
+    },
+    "rna": {
+      "minimum_detected_cells": 10,
+      "minimum_detected_fraction": 0.01,
+      "minimum_total_counts": 20,
+      "n_hvg": 4000,
+      "pca_components": 50,
+      "target_sum": 10000.0
+    },
+    "row_chunk_size": 690
+  },
+  "protocol_version": "scmereg_v1.0",
+  "seed": 42,
+  "training": {
+    "batch_size": 64,
+    "checkpoint_interval": 25,
+    "curriculum_reference_epochs": 150,
+    "device": "cuda",
+    "early_stopping_patience": 30,
+    "early_stopping_relative_delta": 0.001,
+    "gradient_clip_norm": 5.0,
+    "learning_rate": 0.0005,
+    "loss_weights": {
+      "cca_anchor": 0.2,
+      "cell_graph": 0.05,
+      "feature_graph": 0.01,
+      "gate_entropy": 0.001,
+      "kl": 0.001,
+      "methylation_reconstruction": 1.0,
+      "paired_contrastive": 0.1,
+      "rna_reconstruction": 1.0
+    },
+    "max_epochs": 260,
+    "minimum_epochs": 140,
+    "mixed_precision": true,
+    "output_directory": "<PROJECT_ROOT>/runs/integration/MouseEmbryo/Common/seed_42",
+    "representation_check_interval": 10,
+    "resume_checkpoint_interval": 5,
+    "selection_smoothing_window": 5,
+    "weight_decay": 0.0001
+  }
+}

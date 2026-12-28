@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scmereg"
+version = "1.0.0"
+description = "Paired single-cell RNA and regional DNA methylation integration"
+requires-python = ">=3.8"
+dependencies = [
+  "anndata",
+  "h5py",
+  "numpy",
+  "pandas",
+  "scipy",
+  "scikit-learn",
+  "torch",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib", "seaborn", "umap-learn"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["scmereg*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

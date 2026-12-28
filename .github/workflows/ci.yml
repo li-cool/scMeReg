@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: "pip"
+
+      - name: Install CPU PyTorch and scMeReg
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[test]"
+
+      - name: Run unit tests
+        run: pytest -q
+
+      - name: Run end-to-end CPU smoke test
+        run: python experiments/run_smoke_test.py
+
+      - name: Verify CLI dry-run and all locked configs
+        run: |
+          python evaluation/integration/run_integration.py prepare --config data/configs/GSE140493/integration_common_seed42.json
+          python -c "from pathlib import Path; from scmereg.config import load_config; cfgs = sorted(Path('data/configs').rglob('*.json')); [load_config(p) for p in cfgs]; print(f'Validated {len(cfgs)} configs')"
